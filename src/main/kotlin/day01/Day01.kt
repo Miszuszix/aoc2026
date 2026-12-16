@@ -3,7 +3,18 @@ package day01
 import utils.readInput
 
 fun part1(lines: List<String>): Long {
-    return 0
+    val counts = mutableMapOf<String, Long>()
+    for (number in lines) {
+        counts[number] = counts.getOrDefault(number, 0) + 1
+    }
+
+    val result = counts.entries
+        .sortedByDescending { it.value }
+        .take(3)
+        .map { it.key }
+        .fold(1L) { acc, key -> acc * key.toLong() }
+
+    return result
 }
 
 fun part2(lines: List<String>): Long {
