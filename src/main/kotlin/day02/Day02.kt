@@ -20,7 +20,18 @@ fun part1(lines: List<String>): Int {
 }
 
 fun part2(lines: List<String>): Int {
-    return 0
+    val program = lines.first().toList().groupingBy { it }.eachCount()
+    val chars = listOf('r', 'v', 'b', 'g', 'y', 'o').filter { it in program }
+    var result = program.values.sumOf {it * 6 - 6}
+    result += chars.zipWithNext { a, b ->
+        distance(a, b)
+    }.sum()
+    return result + 6
+}
+
+fun distance(from: Char, to: Char): Int {
+    val values = mapOf('r' to 0, 'o' to 1, 'y' to 2, 'g' to 3, 'b' to 4, 'v' to 5)
+    return (values.getValue(to) - values.getValue(from)).mod(6)
 }
 
 fun main() {
